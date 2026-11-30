@@ -17,7 +17,7 @@
 # change goes through the same gates as any other.
 
 # ---------------------------------------------------------------- tooling ---
-FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b AS tooling
+FROM python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 AS tooling
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1 \
     PYTHONDONTWRITEBYTECODE=1
 WORKDIR /src
@@ -109,7 +109,7 @@ RUN dvgate manifest \
         --out reports/manifest.json
 
 # ---------------------------------------------------------------- runtime ---
-FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b AS runtime
+FROM python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 AS runtime
 ARG IMAGE_VERSION
 ARG VCS_REF
 ARG BUILD_DATE
